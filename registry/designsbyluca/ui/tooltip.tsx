@@ -46,11 +46,16 @@ function TooltipTrigger({ className, asChild, ...props }: React.ComponentProps<t
   );
 }
 
-/** A small near-black box (8px corners) with off-white text. One short sentence, no links inside. */
+/**
+ * A small near-black box (8px corners) with off-white text. One short sentence, no links inside.
+ * Near a window edge it moves aside and keeps `collisionPadding` (8px) clear, so it is never
+ * cut off by the edge.
+ */
 function TooltipContent({
   className,
   side = "top",
   sideOffset = 8,
+  collisionPadding = 8,
   children,
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Content>) {
@@ -60,6 +65,7 @@ function TooltipContent({
         data-slot="tooltip-content"
         side={side}
         sideOffset={sideOffset}
+        collisionPadding={collisionPadding}
         className={cn(
           "z-40 w-max max-w-60 animate-fade-fast rounded-md bg-foreground px-3 py-2 text-[13px] leading-[18px] font-[450] text-background",
           className

@@ -48,12 +48,16 @@ function SelectTrigger({
   );
 }
 
-/** A popover with a soft shadow and the tone radius, as wide as the trigger, 8px below it. */
+/**
+ * A popover with a soft shadow and the tone radius, as wide as the trigger, 8px below it.
+ * Near a window edge it keeps `collisionPadding` (8px) clear instead of touching it.
+ */
 function SelectContent({
   className,
   children,
   position = "popper",
   sideOffset = 8,
+  collisionPadding = 8,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Content>) {
   return (
@@ -62,6 +66,7 @@ function SelectContent({
         data-slot="select-content"
         position={position}
         sideOffset={sideOffset}
+        collisionPadding={collisionPadding}
         className={cn(
           "relative z-30 max-h-[min(280px,var(--radix-select-content-available-height))] overflow-x-hidden overflow-y-auto",
           "rounded-[min(var(--surface-radius),12px)] border border-border bg-popover py-2 text-popover-foreground shadow-float",
